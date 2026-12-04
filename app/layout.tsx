@@ -39,6 +39,7 @@ const orgJsonLd = {
   "@type": "Organization",
   name: siteConfig.name,
   slogan: siteConfig.tagline,
+  foundingDate: String(siteConfig.foundedYear),
   url: siteConfig.url,
   logo: `${siteConfig.url}/icon.svg`,
   email: siteConfig.contact.email,

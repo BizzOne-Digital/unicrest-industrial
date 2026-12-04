@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/AnimatedSection";
 export const metadata: Metadata = {
   title: "Contact & Request a Quote",
   description:
-    "Contact Unicrest Industrial for pricing and product information on promotional products, janitorial supplies, bed linens, maintenance and storage products.",
+    "Contact Unicrest Industrial for pricing and product information on promotional products, janitorial supplies, bed linens, maintenance supplies, office furniture and storage products.",
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact & Request a Quote | Unicrest Industrial", url: "/contact" },
 };

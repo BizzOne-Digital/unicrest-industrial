@@ -55,15 +55,17 @@ export function Hero() {
             className="h-display mt-5 text-white drop-shadow-[0_2px_12px_rgb(0_53_34/0.5)]"
             {...anim({ initial: { opacity: 0, x: -50 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.8, delay: 0.1, ease } })}
           >
-            Industrial Essentials <br className="hidden sm:block" />
-            for <span className="text-lime-bright">Your Business</span>
+            {/* Fixed, evenly balanced lines on every screen size */}
+            <span className="block">Industrial</span>
+            <span className="block">Essentials for</span>
+            <span className="block text-lime-bright">Your Business</span>
           </motion.h1>
           <motion.p
             className="mt-6 text-lg leading-relaxed text-white/85 drop-shadow-[0_1px_8px_rgb(0_53_34/0.6)]"
             {...anim({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay: 0.3, ease } })}
           >
             Unicrest Industrial brings together essential business supplies, from printing and promotional products to
-            janitorial solutions, quality bed linens, maintenance supplies, and storage products, helping your business stay
+            janitorial solutions, quality bed linens, maintenance supplies, office furniture and storage products, helping your business stay
             organized and operate efficiently.
           </motion.p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">

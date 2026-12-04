@@ -30,12 +30,16 @@ export function Logo({ variant = "dark", className }: { variant?: "dark" | "ligh
       className={cn("group inline-flex items-center gap-2.5", className)}
     >
       <LogoMark className={cn("h-11 w-11 shrink-0 transition-transform duration-300 group-hover:-rotate-3", light ? "text-white" : "text-forest")} />
-      <span className="flex flex-col leading-none">
-        <span className={cn("font-display text-[1.45rem] font-extrabold tracking-tight", light ? "text-white" : "text-forest")}>
+      <span className="flex flex-col items-stretch leading-none">
+        <span className={cn("text-center font-display text-[1.45rem] font-extrabold tracking-tight", light ? "text-white" : "text-forest")}>
           UNICREST
         </span>
-        <span className={cn("mt-1 text-[0.62rem] font-bold tracking-[0.42em]", light ? "text-lime-bright" : "text-brand")}>
-          INDUSTRIAL
+        {/* "— INDUSTRIAL —" centered under the wordmark, matching the brand logo */}
+        <span className={cn("mt-1 flex items-center gap-1.5", light ? "text-lime-bright" : "text-brand")}>
+          <span className="h-px flex-1 bg-current" aria-hidden="true" />
+          {/* Negative margin cancels the trailing letter-spacing so the word is truly centered */}
+          <span className="mr-[-0.38em] text-[0.6rem] font-bold tracking-[0.38em]">INDUSTRIAL</span>
+          <span className="h-px flex-1 bg-current" aria-hidden="true" />
         </span>
       </span>
     </Link>

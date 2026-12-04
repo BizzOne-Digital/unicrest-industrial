@@ -7,14 +7,16 @@ export const siteConfig = {
   tagline: "Essentials for Your Business",
   url: "https://unicrestindustrial.com",
   displayUrl: "unicrestindustrial.com",
+  // Confirmed by the client.
+  foundedYear: 2023,
   description:
-    "Explore printing and promotional products, janitorial supplies, bed linens, maintenance essentials, and storage solutions from Unicrest Industrial. Contact us for business product inquiries and pricing.",
+    "Explore printing and promotional products, janitorial supplies, bed linens, maintenance essentials, office furniture and storage solutions from Unicrest Industrial. Contact us for business product inquiries and pricing.",
   shortDescription:
-    "A business-focused wholesale and distribution company providing practical, quality essentials for everyday commercial operations.",
+    "Established in 2023, a business-focused wholesale and distribution company providing practical, quality essentials for everyday commercial operations.",
   contact: {
     phone: "+1 (416) 834-8116",
     phoneHref: "tel:+14168348116",
-    email: "omermajid@hotmail.com",
+    email: "info@unicrestindustrial.com",
     // Hidden until a verified business address is supplied.
     address: "",
     // Google Maps embed URL. Only add once the address is verified.

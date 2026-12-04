@@ -77,10 +77,10 @@ export function ServiceSection({ service, index }: { service: Service; index: nu
           <h3 className={cn("font-display text-lg font-bold", theme.dark && "text-white")}>
             Product types we can help you source
           </h3>
-          <Stagger className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <Stagger className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {service.products.map((p) => (
-              <StaggerItem key={p} className="h-full">
-                <ProductCard name={p} dark={theme.dark} />
+              <StaggerItem key={p.name} className="h-full">
+                <ProductCard product={p} icon={service.icon} dark={theme.dark} />
               </StaggerItem>
             ))}
           </Stagger>

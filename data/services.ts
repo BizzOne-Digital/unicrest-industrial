@@ -7,6 +7,16 @@ export type ServiceSlug =
   | "maintenance"
   | "storage";
 
+/**
+ * One product inside a category. Add `image` (path under /public) once the
+ * client supplies a photo; without it the card shows a branded icon tile.
+ */
+export type Product = {
+  name: string;
+  image?: string;
+  description?: string;
+};
+
 export type Service = {
   slug: ServiceSlug;
   name: string;
@@ -17,7 +27,7 @@ export type Service = {
   cardDescription: string;
   heading: string;
   description: string;
-  products: string[];
+  products: Product[];
   cta: string;
 };
 
@@ -36,15 +46,15 @@ export const services: Service[] = [
     description:
       "Explore printing and promotional product solutions that help businesses communicate their identity and strengthen brand visibility.",
     products: [
-      "Business cards",
-      "Flyers and brochures",
-      "Printed marketing materials",
-      "Promotional pens",
-      "Customized mugs",
-      "Branded tote bags",
-      "Promotional apparel",
-      "Notebooks and stationery",
-      "Corporate promotional merchandise",
+      { name: "Business cards" },
+      { name: "Flyers and brochures" },
+      { name: "Printed marketing materials" },
+      { name: "Promotional pens" },
+      { name: "Customized mugs" },
+      { name: "Branded tote bags" },
+      { name: "Promotional apparel" },
+      { name: "Notebooks and stationery" },
+      { name: "Corporate promotional merchandise" },
     ],
     cta: "Inquire About Printing & Promotional Products",
   },
@@ -61,15 +71,15 @@ export const services: Service[] = [
     description:
       "Discover practical cleaning and hygiene products for maintaining commercial, office, institutional, and industrial environments.",
     products: [
-      "Cleaning sprays and chemicals",
-      "Disinfectants",
-      "Mops and buckets",
-      "Brooms and brushes",
-      "Cleaning cloths",
-      "Disposable gloves",
-      "Waste management supplies",
-      "Paper towels and tissues",
-      "Commercial cleaning accessories",
+      { name: "Cleaning sprays and chemicals" },
+      { name: "Disinfectants" },
+      { name: "Mops and buckets" },
+      { name: "Brooms and brushes" },
+      { name: "Cleaning cloths" },
+      { name: "Disposable gloves" },
+      { name: "Waste management supplies" },
+      { name: "Paper towels and tissues" },
+      { name: "Commercial cleaning accessories" },
     ],
     cta: "Request Janitorial Product Information",
   },
@@ -86,15 +96,15 @@ export const services: Service[] = [
     description:
       "Explore practical linen solutions suitable for hospitality businesses, institutions, accommodation facilities, and commercial environments.",
     products: [
-      "Bedsheets",
-      "Fitted sheets",
-      "Pillowcases",
-      "Pillows",
-      "Blankets",
-      "Duvets and covers",
-      "Mattress protectors",
-      "Bath towels",
-      "Hospitality linen products",
+      { name: "Bedsheets" },
+      { name: "Fitted sheets" },
+      { name: "Pillowcases" },
+      { name: "Pillows" },
+      { name: "Blankets" },
+      { name: "Duvets and covers" },
+      { name: "Mattress protectors" },
+      { name: "Bath towels" },
+      { name: "Hospitality linen products" },
     ],
     cta: "Inquire About Bed Linens",
   },
@@ -111,40 +121,45 @@ export const services: Service[] = [
     description:
       "Discover maintenance supplies designed to support workplace upkeep, facility organization, and everyday operational requirements.",
     products: [
-      "Hand tools",
-      "Toolboxes",
-      "Maintenance accessories",
-      "Measuring tools",
-      "Hardware supplies",
-      "Protective equipment",
-      "General repair essentials",
-      "Facility maintenance products",
+      { name: "Hand tools" },
+      { name: "Toolboxes" },
+      { name: "Maintenance accessories" },
+      { name: "Measuring tools" },
+      { name: "Hardware supplies" },
+      { name: "Protective equipment" },
+      { name: "General repair essentials" },
+      { name: "Facility maintenance products" },
     ],
     cta: "Request Maintenance Product Information",
   },
   {
     slug: "storage",
-    name: "Storage Products",
-    shortName: "Storage Products",
+    name: "Office Furniture & Storage Products",
+    shortName: "Office Furniture & Storage",
     icon: "boxes",
     image: images.categories.storage,
-    imageAlt: "Stacked cardboard boxes and storage containers",
+    imageAlt: "Office furniture, shelving and storage containers",
     cardDescription:
-      "Efficient storage and organization solutions for commercial spaces, offices, and industrial environments.",
-    heading: "Smarter Storage. Better Organization.",
+      "Office furniture and efficient storage solutions for commercial spaces, offices, and industrial environments.",
+    heading: "Functional Workspaces. Smarter Storage.",
     description:
-      "Explore storage and organizational products that help businesses maintain functional, efficient, and organized working environments.",
+      "Explore office furniture, storage and organizational products that help businesses maintain functional, efficient, and organized working environments.",
     products: [
-      "Industrial shelving",
-      "Storage bins",
-      "Warehouse racks",
-      "Storage containers",
-      "Organizational cabinets",
-      "Cardboard boxes",
-      "Packaging accessories",
-      "Workplace organization products",
+      { name: "Office desks and workstations" },
+      { name: "Office chairs" },
+      { name: "Filing cabinets" },
+      { name: "Bookcases and office shelving" },
+      { name: "Lockers" },
+      { name: "Industrial shelving" },
+      { name: "Storage bins" },
+      { name: "Warehouse racks" },
+      { name: "Storage containers" },
+      { name: "Organizational cabinets" },
+      { name: "Cardboard boxes" },
+      { name: "Packaging accessories" },
+      { name: "Workplace organization products" },
     ],
-    cta: "Inquire About Storage Products",
+    cta: "Inquire About Office Furniture & Storage",
   },
 ];
 

@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { Boxes, Briefcase, ShieldCheck } from "lucide-react";
 import { images } from "@/config/images";
+import { siteConfig } from "@/config/site";
 import { Reveal } from "@/components/ui/AnimatedSection";
 import { Button } from "@/components/ui/Button";
 
 const highlights = [
   { label: "Diverse Product Range", Icon: Boxes },
   { label: "Business-Focused Solutions", Icon: Briefcase },
-  { label: "Commitment to Quality", Icon: ShieldCheck },
+  { label: "Many Satisfied Clients", Icon: ShieldCheck },
 ];
 
 export function AboutSection() {
@@ -27,6 +28,11 @@ export function AboutSection() {
               className="object-cover"
             />
           </div>
+          {/* Established badge (year confirmed by client) */}
+          <div className="absolute -bottom-6 left-6 rounded-2xl bg-forest-gradient px-6 py-4 shadow-lift sm:left-8">
+            <span className="block text-xs font-semibold tracking-widest text-white/80 uppercase">Established in</span>
+            <span className="mt-1 block font-display text-3xl font-extrabold text-lime-bright">{siteConfig.foundedYear}</span>
+          </div>
         </Reveal>
 
         <Reveal direction="right">
@@ -34,12 +40,13 @@ export function AboutSection() {
           <h2 className="h-section mt-4">Your Reliable Partner for Everyday Business Essentials</h2>
           <div className="mt-6 space-y-4 leading-relaxed text-muted">
             <p>
-              Unicrest Industrial is a business-focused wholesale and distribution company dedicated to providing practical,
-              quality products that support everyday commercial operations.
+              Established in {siteConfig.foundedYear}, Unicrest Industrial is a business-focused wholesale and distribution
+              company dedicated to providing practical, quality products that support everyday commercial operations. Since
+              then, we have proudly served many satisfied business clients.
             </p>
             <p>
               Our diverse range of business essentials includes printing and promotional products, janitorial supplies, bed
-              linens, maintenance products, and storage solutions. We aim to simplify the sourcing process by bringing multiple
+              linens, maintenance products, office furniture, and storage solutions. We aim to simplify the sourcing process by bringing multiple
               business supply categories together in one place.
             </p>
             <p>
