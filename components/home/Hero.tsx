@@ -65,7 +65,7 @@ export function Hero() {
             {...anim({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay: 0.3, ease } })}
           >
             Unicrest Industrial brings together essential business supplies, from printing and promotional products to
-            janitorial solutions, quality bed linens, maintenance supplies, office furniture and storage products, helping your business stay
+            janitorial solutions, quality bed linens, office supplies and furniture, and maintenance services, helping your business stay
             organized and operate efficiently.
           </motion.p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">

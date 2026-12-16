@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 export const faqs = [
   {
     q: "What products does Unicrest Industrial offer?",
-    a: "We offer printing and promotional products, janitorial products, bed linens, maintenance supplies, office furniture, and storage products.",
+    a: "We offer printing and promotional products, janitorial products, bed linens, office supplies, furniture and storage, and building maintenance services.",
   },
   {
     q: "How can I get pricing information?",

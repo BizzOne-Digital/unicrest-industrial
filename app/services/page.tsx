@@ -9,7 +9,7 @@ import { QuoteCTA } from "@/components/home/QuoteCTA";
 export const metadata: Metadata = {
   title: "Products & Services",
   description:
-    "Printing and promotional products, janitorial supplies, bed linens, maintenance supplies, office furniture and storage products for businesses. Contact Unicrest Industrial for pricing.",
+    "Printing and promotional products, janitorial supplies, bed linens, office supplies and furniture, and maintenance services for businesses. Contact Unicrest Industrial for pricing.",
   alternates: { canonical: "/services" },
   openGraph: { title: "Products & Services | Unicrest Industrial", url: "/services" },
 };

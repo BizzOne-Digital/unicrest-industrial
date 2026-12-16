@@ -75,7 +75,7 @@ export function ServiceSection({ service, index }: { service: Service; index: nu
 
         <div className="mt-14">
           <h3 className={cn("font-display text-lg font-bold", theme.dark && "text-white")}>
-            Product types we can help you source
+            What we offer
           </h3>
           <Stagger className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {service.products.map((p) => (

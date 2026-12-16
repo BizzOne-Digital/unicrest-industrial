@@ -10,15 +10,15 @@ export const siteConfig = {
   // Confirmed by the client.
   foundedYear: 2023,
   description:
-    "Explore printing and promotional products, janitorial supplies, bed linens, maintenance essentials, office furniture and storage solutions from Unicrest Industrial. Contact us for business product inquiries and pricing.",
+    "Explore printing and promotional products, janitorial supplies, bed linens, office supplies and furniture, and maintenance services from Unicrest Industrial. Contact us for business product inquiries and pricing.",
   shortDescription:
     "Established in 2023, a business-focused wholesale and distribution company providing practical, quality essentials for everyday commercial operations.",
   contact: {
     phone: "+1 (416) 834-8116",
     phoneHref: "tel:+14168348116",
     email: "info@unicrestindustrial.com",
-    // Hidden until a verified business address is supplied.
-    address: "",
+    // From the client Company Profile (Dec 2026).
+    address: "90 Burnhamthorpe Rd W, Mississauga, ON L5B 3C3",
     // Google Maps embed URL. Only add once the address is verified.
     mapEmbedUrl: "",
   },

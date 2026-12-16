@@ -46,7 +46,7 @@ export function AboutSection() {
             </p>
             <p>
               Our diverse range of business essentials includes printing and promotional products, janitorial supplies, bed
-              linens, maintenance products, office furniture, and storage solutions. We aim to simplify the sourcing process by bringing multiple
+              linens, office supplies and furniture, storage solutions, and building maintenance services. We aim to simplify the sourcing process by bringing multiple
               business supply categories together in one place.
             </p>
             <p>

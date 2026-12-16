@@ -41,7 +41,7 @@ const orgJsonLd = {
   slogan: siteConfig.tagline,
   foundingDate: String(siteConfig.foundedYear),
   url: siteConfig.url,
-  logo: `${siteConfig.url}/icon.svg`,
+  logo: `${siteConfig.url}/logo/unicrest-logo.png`,
   email: siteConfig.contact.email,
   telephone: "+1-416-834-8116",
   contactPoint: {
