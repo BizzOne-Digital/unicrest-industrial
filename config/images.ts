@@ -14,7 +14,7 @@ export const images = {
   categories: {
     "printing-promotional": img("04-printing-promotional.webp"), // 1200 x 900
     janitorial: img("05-janitorial-products.webp"),
-    "bed-linens": img("06-bed-linens.webp"),
+    "bed-linens": img("06-bed-linens-hospitality.webp"), // 1440 x 960, from client
     maintenance: img("07-maintenance-supplies.webp"),
     storage: img("08-storage-products.webp"),
   },

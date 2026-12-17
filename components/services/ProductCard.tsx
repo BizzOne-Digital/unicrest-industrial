@@ -44,8 +44,21 @@ export function ProductCard({ product, icon, dark = false }: { product: Product;
         <h4 className={cn("font-display text-[0.95rem] leading-snug font-bold", dark ? "text-white" : "text-ink")}>
           {product.name}
         </h4>
+        {product.subtitle && (
+          <p className={cn("mt-1 text-xs font-semibold tracking-wide", dark ? "text-lime-bright" : "text-brand")}>{product.subtitle}</p>
+        )}
         {product.description && (
           <p className={cn("mt-1.5 text-sm leading-relaxed", dark ? "text-white/70" : "text-muted")}>{product.description}</p>
+        )}
+        {product.specs && (
+          <dl className={cn("mt-3 divide-y rounded-lg border text-xs", dark ? "divide-white/10 border-white/10" : "divide-forest/10 border-forest/10")}>
+            {product.specs.map((s) => (
+              <div key={s.label} className="flex justify-between gap-3 px-3 py-2">
+                <dt className={cn("font-semibold", dark ? "text-white" : "text-ink")}>{s.label}</dt>
+                <dd className={cn("text-right", dark ? "text-white/75" : "text-muted")}>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         )}
       </div>
     </div>

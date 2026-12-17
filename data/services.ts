@@ -13,8 +13,21 @@ export type ServiceSlug =
  */
 export type Product = {
   name: string;
+  /** Short line under the name, e.g. "T200 · Everyday percale". */
+  subtitle?: string;
   image?: string;
   description?: string;
+  /** Spec rows shown under the description, e.g. Thread count / 200. */
+  specs?: { label: string; value: string }[];
+};
+
+/** Optional reference table shown at the end of a category section. */
+export type InfoTable = {
+  title: string;
+  intro?: string;
+  columns: string[];
+  rows: string[][];
+  note?: string;
 };
 
 export type Service = {
@@ -28,6 +41,9 @@ export type Service = {
   heading: string;
   description: string;
   products: Product[];
+  /** Small print shown under the product grid. */
+  note?: string;
+  tables?: InfoTable[];
   cta: string;
 };
 
@@ -83,41 +99,96 @@ export const services: Service[] = [
     description:
       "Washroom consumables, cleaning chemicals, tools, and everyday janitorial supplies. Share your current brands, product codes, pack sizes, monthly usage, and dispenser models for a tailored replenishment quotation.",
     products: [
+      { name: "Tork bathroom tissue rolls", description: "Tork washroom tissue and paper roll refills for commercial washrooms." },
+      { name: "Tork towels & dispensers", image: p("towel-dispensers"), description: "Tork paper-towel, tissue, and soap dispensers with compatible refills for washrooms, kitchens, and shared workspaces." },
       { name: "Cleaning chemicals", image: p("cleaning-chemicals"), description: "All-purpose, glass, washroom, and floor-cleaning options for each surface and task." },
       { name: "Mops & bucket systems", image: p("mops-buckets"), description: "Mop heads, handles, wringer buckets, and replacement components." },
       { name: "Cloths, brushes & pads", image: p("cloths-brushes"), description: "Microfibre cloths, scrub brushes, sponges, and colour-coded cleaning pads." },
       { name: "Vacuum & floor equipment", image: p("vacuum-floor"), description: "Commercial vacuum and floor-care options sourced around your flooring type." },
-      { name: "Towels & dispensers", image: p("towel-dispensers"), description: "Paper-towel systems, compatible refills, tissue, and soap dispensing." },
       { name: "Waste & recycling", image: p("waste-recycling"), description: "Wastebaskets, recycling containers, liners, and waste-handling accessories." },
       { name: "Gloves & hygiene supplies", image: p("gloves-hygiene"), description: "Disposable glove options for cleaning and general tasks." },
       { name: "Washroom supply programs", image: p("washroom-programs"), description: "Tissue, towel, soap, cleaning, and waste supplies in one replenishment list." },
     ],
+    note: "Tork and other brands can be arranged on inquiry. Photos are illustrative.",
     cta: "Request Janitorial Product Information",
   },
   {
     slug: "bed-linens",
-    name: "Bed Linens",
-    shortName: "Bed Linens",
+    name: "Bedding & Linen",
+    shortName: "Bedding & Linen",
     icon: "bed",
     image: images.categories["bed-linens"],
-    imageAlt: "Crisp white hotel bed linens and pillows",
+    imageAlt: "Hotel bed made with white sheets and pillows, with folded white towels",
     cardDescription:
-      "Comfortable and practical linen solutions for hospitality, commercial, and institutional requirements.",
-    heading: "Comfort and Quality for Commercial Requirements",
+      "White commercial sheets, pillowcases and towels for hotels, retirement residences and long-term care homes.",
+    heading: "Hospitality & Senior Living",
     description:
-      "Explore practical linen solutions suitable for hospitality businesses, institutions, accommodation facilities, and commercial environments.",
+      "White commercial sheets, pillowcases and towels for hotels, retirement residences and long-term care homes. All three sheet grades use a 60% cotton / 40% polyester blend. Select a thread count, finished size and hem colour to match your linen programme.",
     products: [
-      { name: "Bedsheets" },
-      { name: "Fitted sheets" },
-      { name: "Pillowcases" },
-      { name: "Pillows" },
-      { name: "Blankets" },
-      { name: "Duvets and covers" },
-      { name: "Mattress protectors" },
-      { name: "Bath towels" },
-      { name: "Hospitality linen products" },
+      {
+        name: "T200 queen flat sheet",
+        subtitle: "T200 · Everyday percale",
+        image: p("linen-t200-sheet"),
+        description: "A crisp, single-pick percale sheet for regular room turnovers. Brown hem thread helps staff sort this queen size.",
+        specs: [
+          { label: "Thread count", value: "200" },
+          { label: "Finished size", value: "90″ × 110″" },
+          { label: "Colour / hem", value: "White / brown stitch" },
+          { label: "Case pack", value: "12 sheets" },
+        ],
+      },
+      {
+        name: "T250 queen flat sheet",
+        subtitle: "T250 · Tone-on-tone stripe",
+        image: p("linen-t250-sheet"),
+        description: "A mercerized cotton-poly sheet with a subtle white-on-white stripe and extra length for tucking.",
+        specs: [
+          { label: "Thread count", value: "250" },
+          { label: "Finished size", value: "94″ × 120″" },
+          { label: "Colour / hem", value: "White stripe / confirm" },
+          { label: "Case pack", value: "12 sheets" },
+        ],
+      },
+      {
+        name: "T350 premium flat sheet",
+        subtitle: "T350 · Ring-spun stripe",
+        image: p("linen-t350-sheet"),
+        description: "Ring-spun cotton in a cotton-poly blend, woven single-pick with an 8 mm white-on-white stripe. Size-coded hem threads help identify sheets during sorting.",
+        specs: [
+          { label: "Thread count", value: "350" },
+          { label: "Finished size", value: "Confirm with quote" },
+          { label: "Colour / hem", value: "White stripe / size-coded" },
+          { label: "Case pack", value: "Confirm with quote" },
+        ],
+      },
+      {
+        name: "White cotton terry towels",
+        subtitle: "100% cotton · 500 GSM",
+        image: p("linen-terry-towels"),
+        description: "Bath towels, hand towels and washcloths in 100% cotton, 500 GSM. GSM is fabric weight in grams per square metre.",
+        specs: [
+          { label: "Bath towel", value: "26″ × 52″ · 12 towels" },
+          { label: "Hand towel", value: "Confirm size · 12 towels" },
+          { label: "Washcloth", value: "Confirm size · 12 towels" },
+        ],
+      },
     ],
-    cta: "Inquire About Bed Linens",
+    tables: [
+      {
+        title: "Size & sorting guide",
+        intro: "Use the finished dimensions of the sheet you currently buy. For fitted sheets, include the mattress and topper depth. Ask about matching pillowcases.",
+        columns: ["Bed size", "Example flat sheet sizes", "Fitted mattress dimensions"],
+        rows: [
+          ["Twin / Twin XL", "66″ × 104″ or 66″ × 108″", "39″ × 75″ or 39″ × 80″"],
+          ["Double / Full", "81″ × 104″ or 81″ × 115″", "54″ × 75″ or 54″ × 80″"],
+          ["Queen", "90″ × 110″ or 90″ × 115″", "60″ × 80″"],
+          ["King", "108″ × 110″ or 108″ × 115″", "Confirm mattress width × length"],
+        ],
+        note: "Sizes are examples and vary by collection. Confirm finished dimensions, pocket depth, hem colour and pack size on your quote.",
+      },
+    ],
+    note: "Pricing, availability and delivery are confirmed by quote. Photos are illustrative. Include the sizes and hem colours your housekeeping team uses, and ask for a quote or a sample.",
+    cta: "Request a Linen Quote or Sample",
   },
   {
     slug: "maintenance",

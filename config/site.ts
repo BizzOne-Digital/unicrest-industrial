@@ -14,8 +14,8 @@ export const siteConfig = {
   shortDescription:
     "Established in 2023, a business-focused wholesale and distribution company providing practical, quality essentials for everyday commercial operations.",
   contact: {
-    phone: "+1 (416) 834-8116",
-    phoneHref: "tel:+14168348116",
+    phone: "+1 (647) 828-8480",
+    phoneHref: "tel:+16478288480",
     email: "info@unicrestindustrial.com",
     // From the client Company Profile (Dec 2026).
     address: "90 Burnhamthorpe Rd W, Mississauga, ON L5B 3C3",

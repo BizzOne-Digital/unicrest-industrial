@@ -43,10 +43,10 @@ const orgJsonLd = {
   url: siteConfig.url,
   logo: `${siteConfig.url}/logo/unicrest-logo.png`,
   email: siteConfig.contact.email,
-  telephone: "+1-416-834-8116",
+  telephone: siteConfig.contact.phoneHref.replace("tel:", ""),
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+1-416-834-8116",
+    telephone: siteConfig.contact.phoneHref.replace("tel:", ""),
     email: siteConfig.contact.email,
     contactType: "sales",
   },

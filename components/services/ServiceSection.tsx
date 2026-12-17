@@ -20,6 +20,7 @@ export function ServiceSection({ service, index }: { service: Service; index: nu
   const reversed = index % 2 === 1;
   const Icon = iconMap[service.icon];
   const num = String(index + 1).padStart(2, "0");
+  const hasSpecs = service.products.some((p) => p.specs?.length);
 
   return (
     <section
@@ -77,15 +78,53 @@ export function ServiceSection({ service, index }: { service: Service; index: nu
           <h3 className={cn("font-display text-lg font-bold", theme.dark && "text-white")}>
             What we offer
           </h3>
-          <Stagger className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
+          <Stagger
+            className={cn(
+              "mt-5 grid gap-4",
+              hasSpecs ? "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4" : "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+            )}
+          >
             {service.products.map((p) => (
               <StaggerItem key={p.name} className="h-full">
                 <ProductCard product={p} icon={service.icon} dark={theme.dark} />
               </StaggerItem>
             ))}
           </Stagger>
+
+          {service.tables?.map((t) => (
+            <Reveal key={t.title} className="mt-12">
+              <h3 className={cn("font-display text-lg font-bold", theme.dark && "text-white")}>{t.title}</h3>
+              {t.intro && <p className={cn("mt-2 max-w-3xl text-sm", theme.dark ? "text-white/75" : "text-muted")}>{t.intro}</p>}
+              <div className="mt-5 overflow-x-auto rounded-2xl border border-forest/10 bg-white shadow-card">
+                <table className="w-full min-w-[560px] text-left text-sm">
+                  <thead className="bg-forest text-white">
+                    <tr>
+                      {t.columns.map((c) => (
+                        <th key={c} scope="col" className="px-5 py-3.5 font-semibold">{c}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-forest/10">
+                    {t.rows.map((r) => (
+                      <tr key={r[0]} className="even:bg-mint/60">
+                        {r.map((cell, i) =>
+                          i === 0 ? (
+                            <th key={i} scope="row" className="px-5 py-3.5 font-semibold text-ink">{cell}</th>
+                          ) : (
+                            <td key={i} className="px-5 py-3.5 text-muted">{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {t.note && <p className={cn("mt-3 text-xs", theme.dark ? "text-white/60" : "text-muted")}>{t.note}</p>}
+            </Reveal>
+          ))}
+
           <p className={cn("mt-5 text-xs", theme.dark ? "text-white/60" : "text-muted")}>
-            Product availability and specifications vary. Contact us to confirm options for your requirements.
+            {service.note ?? "Product availability and specifications vary. Contact us to confirm options for your requirements."}
           </p>
         </div>
       </div>
